@@ -8,7 +8,7 @@
 
 Summary:	GUI toolkit for Tcl
 Name:		tk
-Version:	9.0.4
+Version:	9.1.0
 Release:	1
 License:	BSD
 Group:		System/Libraries
@@ -28,6 +28,7 @@ BuildRequires:	make autoconf m4
 BuildRequires:	tcl-devel >= %(echo %{version} |cut -d. -f1-3)
 BuildRequires:	pkgconfig(x11)
 BuildRequires:	pkgconfig(xft)
+BuildRequires:	pkgconfig(harfbuzz) >= 2.8.2
 BuildRequires:	pkgconfig(fontconfig)
 BuildRequires:	pkgconfig(xscrnsaver)
 BuildRequires:	chrpath
@@ -90,7 +91,7 @@ This package contains development files for %{name}.
 #--------------------------------------------------------------------
 
 %prep
-%autosetup -p1 -n tk9.0.4
+%autosetup -p1 -n tk%{version}
 
 # Replace native icons.tcl - it contains  PNG data
 # obtained using old libpng and has problems with new libpng
