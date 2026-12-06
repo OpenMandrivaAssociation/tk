@@ -9,7 +9,7 @@
 Summary:	GUI toolkit for Tcl
 Name:		tk
 Version:	9.1.0
-Release:	1
+Release:	2
 License:	BSD
 Group:		System/Libraries
 URL:		https://www.tcl-lang.org/
@@ -20,6 +20,8 @@ Source2:	tk.rpmlintrc
 # Fixes gitk screaming about tk::svgFmt being undefined
 # dropped (no longer applies): Patch2:		tk-9.0.2-tk-svgFmt.patch
 # dropped (no longer applies): Patch4:		tk8.6b1-fix_Xft_linkage.patch
+# 9.1 dropped the soname line that 9.0's conf patch used to add.
+Patch5:		tk-9.1.0-soname.patch
 Requires:	%{libname} = %{EVRD}
 BuildRequires:	automake
 BuildRequires:	libtool-base
